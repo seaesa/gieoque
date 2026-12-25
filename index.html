@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Gieo Quẻ: Kinh Dịch, thần số học và tâm lý hành vi</title>
+<meta name="description" content="Gieo quẻ Kinh Dịch bằng ba đồng xu, đối chiếu với thần số học và tâm lý hành vi để nhìn rõ hơn một quyết định đang phân vân.">
+<meta name="theme-color" content="#dce1e4">
+<link rel="icon" href="images/xu-ngua.webp" type="image/webp">
+<link rel="preload" href="fonts/alegreya-500-vietnamese.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/fonts.css">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<a class="bo-qua" href="#noi-dung">Tới nội dung chính</a>
+
+<header class="dau">
+  <a class="ten-trang" href="#ho-so"><img src="images/xu-ngua.webp" alt="" width="34" height="34">Gieo Quẻ</a>
+  <nav aria-label="Điều hướng chính">
+    <a href="#ho-so">Hồ sơ</a>
+    <a href="#gieo-que">Gieo quẻ</a>
+    <a href="#luan-giai">Luận giải</a>
+    <a href="#phong-thuy" class="phu">Phong thủy</a>
+    <a href="#chon-sim" class="phu">Chọn sim</a>
+  </nav>
+</header>
+
+<main id="noi-dung" tabindex="-1">
+
+<!-- Màn 1 -->
+<section class="man" id="man-ho-so" data-man="ho-so">
+  <div class="canh">
+    <picture>
+      <source media="(max-width: 700px)" srcset="images/nui-suong-nho.webp">
+      <img class="canh-anh" src="images/nui-suong.webp" alt="Con đường đất giữa hai thửa ruộng nước dẫn về phía núi đá vôi trong sương, Ninh Bình" width="1920" height="1280" fetchpriority="high">
+    </picture>
+    <div class="canh-chu" id="canh-chu"></div>
+    <form class="dai-form" id="form-ho-so">
+      <label>Họ và tên
+        <input name="ten" autocomplete="name" required maxlength="60" placeholder="Nguyễn Minh An">
+      </label>
+      <label>Ngày tháng năm sinh
+        <input name="ngaySinh" type="date" autocomplete="bday" required min="1900-01-01">
+      </label>
+      <button class="nut" type="submit">Xem hồ sơ năng lượng</button>
+      <p class="loi" id="loi-ho-so" role="alert"></p>
+    </form>
+  </div>
+  <div id="kq-ho-so"></div>
+</section>
+
+<!-- Màn 2 -->
+<section class="man" id="man-gieo-que" data-man="gieo-que" hidden>
+  <div class="gieo">
+    <form class="gieo-hoi" id="form-gieo">
+      <h1>Bạn đang phân vân điều gì?</h1>
+      <p id="nhac-ho-so" class="nhac" hidden>Phần tâm lý hành vi cần ngày sinh của bạn. <a href="#ho-so">Điền hồ sơ trước</a></p>
+      <fieldset>
+        <legend>Lĩnh vực</legend>
+        <div class="chon" id="chon-linh-vuc"></div>
+      </fieldset>
+      <label class="o-hoi">Câu hỏi hoặc vấn đề của bạn
+        <textarea name="cauHoi" rows="3" maxlength="240" required placeholder="Có nên nhận dự án mới này không?"></textarea>
+      </label>
+      <button class="nut nut-lon" id="nut-gieo" type="submit">Gieo Quẻ Đồng Xu</button>
+      <p class="ghi-chu">Hỏi một việc mỗi lần, nghĩ về nó trong lúc xu rơi.</p>
+    </form>
+    <div class="san" id="san">
+      <img class="san-anh" src="images/trang-an.webp" alt="" width="1600" height="1067">
+      <div class="ba-xu" aria-hidden="true">
+        <div class="xu"><div class="xu-xoay"><img src="images/xu-ngua.webp" alt=""><img src="images/xu-sap.webp" alt=""></div></div>
+        <div class="xu"><div class="xu-xoay"><img src="images/xu-ngua.webp" alt=""><img src="images/xu-sap.webp" alt=""></div></div>
+        <div class="xu"><div class="xu-xoay"><img src="images/xu-ngua.webp" alt=""><img src="images/xu-sap.webp" alt=""></div></div>
+      </div>
+      <div class="lap-que">
+        <ol id="lap-hao" aria-label="Sáu hào, tính từ dưới lên"></ol>
+        <div class="lap-ket" id="lap-ket" aria-live="polite"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Màn 3 -->
+<section class="man" id="man-luan-giai" data-man="luan-giai" hidden>
+  <div id="kq-que"></div>
+  <div class="khung lich-su" id="lich-su"></div>
+</section>
+
+<!-- Phong thủy -->
+<section class="man" id="man-phong-thuy" data-man="phong-thuy" hidden>
+  <div class="khung">
+    <div class="pt-dau">
+      <div>
+        <h1>Hướng hợp tuổi của bạn</h1>
+        <p class="dan">Tính theo Bát trạch: năm sinh âm lịch và giới tính cho ra quẻ mệnh, quẻ mệnh cho bốn hướng tốt, bốn hướng nên tránh.</p>
+        <form class="form-hang" id="form-tuoi">
+          <label>Ngày sinh <input name="ngaySinh" type="date" required min="1900-01-01"></label>
+          <label>Giới tính
+            <select name="gioi" required>
+              <option value="">Chọn</option><option value="nam">Nam</option><option value="nu">Nữ</option>
+            </select>
+          </label>
+          <button class="nut" type="submit">Xem hướng</button>
+        </form>
+        <div id="kq-tuoi"></div>
+      </div>
+      <div class="la-ban" id="la-ban">
+        <img src="images/la-ban.webp" alt="La kinh phong thủy cổ bằng gỗ với vòng bát quái ở giữa" width="900" height="900">
+      </div>
+    </div>
+
+    <section class="xep-phong" id="xep-phong" aria-labelledby="h-xep">
+      <h2 id="h-xep">Xem bố trí từ ảnh chụp phòng</h2>
+      <p class="dan">Tải ảnh phòng lên, thêm từng món đồ rồi chạm vào ảnh để đặt đúng chỗ. Ảnh chỉ nằm trong máy bạn, không gửi đi đâu.</p>
+      <div class="xep">
+        <div>
+          <div class="anh-phong" id="anh-phong">
+            <img id="anh-goc" src="images/phong-mau.webp" alt="Ảnh phòng đang xem">
+            <div id="cac-moc"></div>
+          </div>
+          <div class="hang-nut">
+            <label class="nut nut-phu" for="tep-anh">Tải ảnh phòng của bạn</label>
+            <input class="an-mat" type="file" id="tep-anh" accept="image/*">
+            <span class="ghi-chu" id="ten-anh">Đang dùng ảnh mẫu.</span>
+          </div>
+        </div>
+        <div class="xep-dk">
+          <label>Lúc chụp, ống kính nhìn về hướng nào?
+            <select id="huong-chup"></select>
+          </label>
+          <p class="ghi-chu">Mở ứng dụng la bàn trên điện thoại, đứng đúng chỗ đã chụp để đo.</p>
+          <p class="nhan" id="nhan-them">Thêm món đồ</p>
+          <div class="chon" id="them-do" role="group" aria-labelledby="nhan-them"></div>
+          <div id="ds-do" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="tuoi-nha"></section>
+  </div>
+</section>
+
+<!-- Chọn sim -->
+<section class="man" id="man-chon-sim" data-man="chon-sim" hidden>
+  <div class="khung sim">
+    <form id="form-sim">
+      <h1>Chọn số điện thoại hợp mình</h1>
+      <p class="dan">Dán các số đang phân vân, mỗi số một dòng. Mỗi số được lập quẻ theo Mai Hoa Dịch Số và so với số chủ đạo, ngũ hành của bạn.</p>
+      <label>Danh sách số
+        <textarea name="so" rows="6" required inputmode="tel" placeholder="0912 345 678&#10;0988 123 456"></textarea>
+      </label>
+      <button class="nut" type="submit">So sánh các số</button>
+      <p class="loi" id="loi-sim" role="alert"></p>
+    </form>
+    <div id="kq-sim" aria-live="polite"></div>
+  </div>
+</section>
+</main>
+
+<footer class="chan">
+  <p>Nội dung để tham khảo và tự soi lại mình, không thay cho tư vấn y tế, pháp lý hay tài chính. Hồ sơ và lịch sử chỉ lưu trong trình duyệt này.</p>
+  <details>
+    <summary>Nguồn ảnh và phông chữ</summary>
+    <ul>
+      <li>Đồng xu Cảnh Thịnh Thông Bảo thời Tây Sơn: <a href="https://commons.wikimedia.org/wiki/File:An39_Tay_Son_Quang_Toan_Canh_Thinh_1ar_(12698446333).jpg">Jean-Michel Moullec</a>, <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>, đã tách nền.</li>
+      <li>Núi đá vôi và sông ở Ninh Bình: Vyacheslav Argenberg (<a href="https://commons.wikimedia.org/wiki/File:Vietnam,_Ninh_Binh,_Limestone_rocks_and_wetlands.jpg">ảnh 1</a>, <a href="https://commons.wikimedia.org/wiki/File:Vietnam,_Ninh_Binh,_Trang_An_River.jpg">ảnh 2</a>), <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, đã cắt và thu nhỏ.</li>
+      <li>La kinh: <a href="https://commons.wikimedia.org/wiki/File:Museum_of_the_Middle_Urals_-_Chinese_luopan.jpg">Александр Сигачёв</a>, CC0.</li>
+      <li>Ảnh phòng mẫu: <a href="https://commons.wikimedia.org/wiki/File:NY_loft_bedroom_(Unsplash).jpg">Gabriel Beaudry</a>, CC0.</li>
+      <li>Phông chữ Alegreya, Alegreya Sans, LXGW WenKai TC: giấy phép SIL Open Font License 1.1.</li>
+    </ul>
+  </details>
+</footer>
+
+<dialog id="the" aria-labelledby="the-ten">
+  <h2 id="the-ten">Thẻ kết quả</h2>
+  <canvas id="the-ve" width="1080" height="1350" role="img"></canvas>
+  <div class="hang-nut">
+    <button class="nut" id="the-tai" type="button">Tải ảnh về</button>
+    <button class="nut nut-phu" id="the-gui" type="button" hidden>Gửi qua ứng dụng</button>
+    <button class="nut nut-phu" id="the-dong" type="button">Đóng</button>
+  </div>
+  <p class="ghi-chu">Thẻ không chứa tên hay câu hỏi của bạn.</p>
+</dialog>
+
+<noscript><p class="khung">Trang này cần JavaScript để tính toán và gieo quẻ.</p></noscript>
+<script src="js/que.js"></script>
+<script src="js/tinh-toan.js"></script>
+<script src="js/nen-the.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
