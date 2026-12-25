@@ -20,7 +20,7 @@ function moMan(doiTieuDiem) {
     for (const a of document.querySelectorAll('.dau nav a')) {
       a.hash === '#' + ma ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current');
     }
-    ({ 'gieo-que': veNhacHoSo, 'luan-giai': veLuanGiai, 'phong-thuy': vePhongThuy }[ma] || (() => {}))();
+    ({ 'ho-so': veHomNay, 'gieo-que': veNhacHoSo, 'luan-giai': veLuanGiai, 'phong-thuy': vePhongThuy }[ma] || (() => {}))();
     scrollTo(0, 0);
     if (doiTieuDiem) $('#noi-dung').focus({ preventScroll: true });
   };
@@ -67,7 +67,30 @@ function veDongDoi(t) {
   </section>`;
 }
 
+function veHomNay() {
+  const d = new Date(), [y, m, n] = [d.getFullYear(), d.getMonth() + 1, d.getDate()];
+  const { am, canChi: ngay, gioTot } = lichNgay(y, m, n), gio = d.getHours();
+  const dangLa = (g) => (g.tu > g.den ? gio >= g.tu || gio < g.den : gio >= g.tu && gio < g.den);
+  let rieng = '<h2>Ngày của riêng bạn</h2><p class="lon">Điền ngày sinh ở trên để biết ngày cá nhân, tức là hôm nay hợp mở việc mới, lắng nghe hay khép lại.</p>';
+  if (hoSo) {
+    const so = ngayCaNhan(tinhThanSo(hoSo.ten, hoSo.ngaySinh).namCaNhan, m, n);
+    rieng = `<h2>Ngày cá nhân ${so}: ${NAM_CA_NHAN[so][0].toLowerCase()}</h2><p class="lon">${NGAY_CA_NHAN[so]}</p>`;
+  }
+  $('#hom-nay').innerHTML = `
+    <div class="to-lich">
+      <p class="tl-thang">Tháng ${m} năm ${y}</p>
+      <p class="tl-ngay">${n}</p>
+      <p class="tl-thu">${d.toLocaleDateString('vi-VN', { weekday: 'long' })}</p>
+      <p class="tl-am"><b>${am.ngay} tháng ${am.thang}${am.nhuan ? ' nhuận' : ''}</b> âm lịch<br>Ngày ${ngay}, năm ${canChi(am.nam)}</p>
+    </div>
+    <div>${rieng}
+      <h3>Giờ hoàng đạo hôm nay</h3>
+      <ul class="gio">${gioTot.map((g) => `<li${dangLa(g) ? ' class="nay"' : ''}><b>${g.ten}</b> ${g.tu} đến ${g.den} giờ${dangLa(g) ? ', đang là giờ này' : ''}</li>`).join('')}</ul>
+    </div>`;
+}
+
 function veHoSo() {
+  veHomNay();
   const f = $('#form-ho-so');
   f.ngaySinh.max = homNayISO();
   if (!hoSo) {
@@ -113,9 +136,35 @@ $('#form-ho-so').addEventListener('submit', (e) => {
 });
 
 /* ---------- Màn 2: Gieo quẻ ---------- */
+let dangGieo = false;
 $('#chon-linh-vuc').innerHTML = Object.entries(LINH_VUC).map(([k, v], i) =>
   `<label><input type="radio" name="linhVuc" value="${k}"${i ? '' : ' checked'}><span>${v}</span></label>`).join('');
 function veNhacHoSo() { $('#nhac-ho-so').hidden = !!hoSo; }
+
+// Câu gợi ý theo lĩnh vực. Câu đầu tiên cũng hiện ở trang Hồ sơ.
+const CAU_HOI = {
+  congviec: ['Có nên nhận dự án mới này không?', 'Có nên nộp đơn nghỉ việc trong ba tháng tới không?', 'Có nên nhận vai trò quản lý lúc này không?'],
+  taichinh: ['Có nên xuống tiền cho khoản đầu tư này không?', 'Có nên vay thêm để mở rộng trong quý này không?', 'Có nên giữ tiền mặt thêm sáu tháng không?'],
+  nhansu: ['Có nên nói thẳng với đồng nghiệp về chuyện này không?', 'Có nên tuyển người này vào nhóm không?', 'Có nên đứng ra hòa giải lúc này không?'],
+  tinhcam: ['Có nên ngỏ lời với người ấy lúc này không?', 'Có nên nối lại liên lạc sau thời gian im lặng không?', 'Tôi nên làm gì để nhà bớt căng thẳng trong tháng này?'],
+  cuoi: ['Có nên cưới trong năm tới không?', 'Có nên ra mắt hai gia đình lúc này không?', 'Có nên dọn về ở chung trước khi cưới không?'],
+  nha: ['Có nên khởi công xây nhà trong năm tới không?', 'Có nên mua căn nhà đang xem không?', 'Có nên sửa nhà cũ thay vì xây mới không?'],
+};
+const formGieo = $('#form-gieo');
+function veGoiY() {
+  $('#goi-y').innerHTML = CAU_HOI[formGieo.linhVuc.value].map((c) => `<li><button type="button">${c}</button></li>`).join('');
+}
+formGieo.addEventListener('change', (e) => e.target.name === 'linhVuc' && veGoiY());
+$('#goi-y').addEventListener('click', (e) => {
+  const b = e.target.closest('button');
+  if (b) { formGieo.cauHoi.value = b.textContent; formGieo.cauHoi.focus(); }
+});
+$('#mo-dau').innerHTML = Object.entries(CAU_HOI).map(([k, [c]]) => `<li><a href="#gieo-que" data-hoi="${k}"><span>${LINH_VUC[k]}</span> ${c}</a></li>`).join('');
+$('#mo-dau').addEventListener('click', (e) => {
+  const a = e.target.closest('[data-hoi]');
+  if (!a || dangGieo) return;
+  formGieo.linhVuc.value = a.dataset.hoi; formGieo.cauHoi.value = CAU_HOI[a.dataset.hoi][0]; veGoiY();
+});
 
 const TEN_HAO = { 6: 'Lão âm', 7: 'Thiếu dương', 8: 'Thiếu âm', 9: 'Lão dương' };
 const nghi = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -145,7 +194,6 @@ function xoayXu(mat) {
   }));
 }
 
-let dangGieo = false;
 $('#form-gieo').addEventListener('submit', async (e) => {
   e.preventDefault();
   if (dangGieo) return;
@@ -177,6 +225,22 @@ $('#form-gieo').addEventListener('submit', async (e) => {
   $('#san').classList.remove('dang');
   nut.removeAttribute('aria-disabled'); nut.textContent = 'Gieo việc khác'; nut.classList.add('nut-phu');
   dangGieo = false;
+});
+
+$('#bon-hao').innerHTML = [[7, '3 trên 8', 'Dương đang vững, giữ nguyên.'], [8, '3 trên 8', 'Âm đang vững, giữ nguyên.'], [9, '1 trên 8', 'Dương tới hạn, sắp thành âm.'], [6, '1 trên 8', 'Âm tới hạn, sắp thành dương.']]
+  .map(([v, xs, y]) => `<li><i class="${v % 2 ? 'duong' : 'am'}${v === 6 || v === 9 ? ' dong' : ''}"></i><p><b>${v}, ${TEN_HAO[v].toLowerCase()}</b><br>${y} <span>Xác suất ${xs}.</span></p></li>`).join('');
+$('#tra-que').innerHTML = QUE.map((q) => `<li><button type="button" data-so="${q.so}">${veHao(q.hao).replace(/role="img" aria-label="[^"]*"/, 'aria-hidden="true"')}<span>${q.so}. ${q.ten}</span></button></li>`).join('');
+$('#tra-que').addEventListener('click', (e) => {
+  const b = e.target.closest('[data-so]');
+  if (!b) return;
+  const q = QUE[b.dataset.so - 1];
+  $('#xem-que').innerHTML = `<div class="xq-dau">${veHao(q.hao)}<div><h2 id="xq-ten">${q.ten} <span class="han" lang="zh-Hant">${q.han}</span></h2><p>${q.tuong}</p></div></div>
+    <p class="lon">${q.banChat}</p>
+    <p><b>Lời khuyên cốt lõi:</b> ${q.loiKhuyen} ${THE[q.the].nghia}</p>
+    <dl>${Object.entries(LINH_VUC).map(([k, v]) => `<div><dt>${v}</dt><dd>${q.linhVuc[k]}</dd></div>`).join('')}</dl>
+    <form method="dialog"><button class="nut">Đóng</button></form>`;
+  $('#xem-que').showModal();
+  $('#xem-que').scrollTop = 0;
 });
 
 /* ---------- Màn 3: Luận giải ---------- */
@@ -492,5 +556,21 @@ $('#form-sim').addEventListener('submit', (e) => {
     <p class="ghi-chu">Điểm là cách trang này gộp bốn yếu tố để dễ so sánh, không phải thang đo chuẩn. Số dễ nhớ và có giấy tờ chính chủ vẫn quan trọng hơn.</p>`;
 });
 
+/* ---------- Phần giới thiệu ở trang Hồ sơ ---------- */
+{
+  const q = QUE[26], s = SO[4], [buoc, hoi] = BUOC_DAU.congviec[q.the];
+  $('#vi-du').innerHTML = `<div class="vd-hinh">${veHao(q.hao)}<p class="ten-que">${q.ten}</p><p>${q.tuong}</p></div>
+    <dl>
+      <div><dt>Kinh Dịch nhìn tình huống</dt><dd>${q.linhVuc.congviec}</dd></div>
+      <div><dt>Thần số học nhìn người hỏi</dt><dd>${s.ten}. ${s.manh} Điểm mù: ${s.mu[0].toLowerCase() + s.mu.slice(1)}</dd></div>
+      <div><dt>Tâm lý hành vi gọi tên cái bẫy</dt><dd>${s.bay}. ${s.bayRo}</dd></div>
+      <div><dt>Phong thủy chọn chỗ ngồi nghĩ</dt><dd>Quay mặt về hướng hợp tuổi, lưng có tường, tránh ngồi đối thẳng cửa.</dd></div>
+      <div class="vd-chot"><dt>Rồi bạn làm và tự quyết</dt><dd>${buoc} Câu hỏi để lại: “${hoi}”</dd></div>
+    </dl>`;
+  const vd = luanSo('0912345678', 4, 'Thổ').que;
+  $('#cc-so').innerHTML = `<p>0912 345 678</p>${veHao(vd.hao)}<p class="ten-que">${vd.ten}</p>`;
+}
+
+veGoiY();
 veHoSo();
 moMan(false);

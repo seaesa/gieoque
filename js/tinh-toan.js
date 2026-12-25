@@ -133,6 +133,77 @@ const NAP_AM = ['Hải Trung Kim', 'Lư Trung Hỏa', 'Đại Lâm Mộc', 'Lộ
 const canChi = (y) => `${CAN[(y + 6) % 10]} ${CHI[(y + 8) % 12]}`;
 const napAm = (y) => NAP_AM[Math.floor((((y - 1984) % 60) + 60) % 60 / 2)];
 
+/* ---------- Lịch hôm nay ---------- */
+
+// Đổi dương sang âm lịch giờ Việt Nam (UTC+7) theo thuật toán của Hồ Ngọc Đức.
+// Chỉ dùng cho ngày từ 1968: trước đó lịch Việt Nam từng theo múi giờ khác, nên năm sinh vẫn tính bằng namAmLich.
+const { sin, floor, PI } = Math;
+const ngayJD = (y, m, d) => floor(Date.UTC(y, m - 1, d) / 864e5) + 2440588;
+function ngaySoc(k) {
+  const T = k / 1236.85, T2 = T * T, T3 = T2 * T, dr = PI / 180;
+  const M = (359.2242 + 29.10535608 * k - 0.0000333 * T2 - 0.00000347 * T3) * dr;
+  const N = (306.0253 + 385.81691806 * k + 0.0107306 * T2 + 0.00001236 * T3) * dr;
+  const F = (21.2964 + 390.67050646 * k - 0.0016528 * T2 - 0.00000239 * T3) * dr;
+  const jd = 2415020.75933 + 29.53058868 * k + 0.0001178 * T2 - 0.000000155 * T3 + 0.00033 * sin((166.56 + 132.87 * T - 0.009173 * T2) * dr);
+  const c = (0.1734 - 0.000393 * T) * sin(M) + 0.0021 * sin(2 * M) - 0.4068 * sin(N) + 0.0161 * sin(2 * N) - 0.0004 * sin(3 * N)
+    + 0.0104 * sin(2 * F) - 0.0051 * sin(M + N) - 0.0074 * sin(M - N) + 0.0004 * sin(2 * F + M) - 0.0004 * sin(2 * F - M)
+    - 0.0006 * sin(2 * F + N) + 0.001 * sin(2 * F - N) + 0.0005 * sin(2 * N + M);
+  return floor(jd + c - (-0.000278 + 0.000265 * T + 0.000262 * T2) + 0.5 + 7 / 24);
+}
+// Cung hoàng đạo thứ mấy (0-11) của mặt trời lúc 0 giờ ngày jd
+function trungKhi(jd) {
+  const T = (jd - 0.5 - 7 / 24 - 2451545) / 36525, T2 = T * T, dr = PI / 180;
+  const M = (357.5291 + 35999.0503 * T - 0.0001559 * T2 - 0.00000048 * T * T2) * dr;
+  const L = 280.46645 + 36000.76983 * T + 0.0003032 * T2 + (1.9146 - 0.004817 * T - 0.000014 * T2) * sin(M) + (0.019993 - 0.000101 * T) * sin(2 * M) + 0.00029 * sin(3 * M);
+  return floor((((L % 360) + 360) % 360) / 30);
+}
+const dauThang11 = (y) => {
+  const k = floor((ngayJD(y, 12, 31) - 2415021) / 29.530588853), s = ngaySoc(k);
+  return trungKhi(s) >= 9 ? ngaySoc(k - 1) : s;
+};
+function amLich(y, m, d) {
+  const jd = ngayJD(y, m, d), k = floor((jd - 2415021.076998695) / 29.530588853);
+  let dau = ngaySoc(k + 1);
+  if (dau > jd) dau = ngaySoc(k);
+  let a = dauThang11(y), b = a, nam = y;
+  if (a >= dau) a = dauThang11(y - 1); else { nam = y + 1; b = dauThang11(y + 1); }
+  const cach = floor((dau - a) / 29);
+  let thang = cach + 11, nhuan = false;
+  if (b - a > 365) { // năm có 13 tháng: tháng nhuận là tháng đầu tiên không chứa trung khí
+    const k0 = floor((a - 2415021.076998695) / 29.530588853 + 0.5);
+    let i = 1, truoc, nay = trungKhi(ngaySoc(k0 + 1));
+    do { truoc = nay; i++; nay = trungKhi(ngaySoc(k0 + i)); } while (nay !== truoc && i < 14);
+    if (cach >= i - 1) { thang--; nhuan = cach === i - 1; }
+  }
+  if (thang > 12) thang -= 12;
+  if (thang >= 11 && cach < 4) nam--;
+  return { ngay: jd - dau + 1, thang, nam, nhuan };
+}
+
+// Giờ hoàng đạo theo chi của ngày (Tý và Ngọ, Sửu và Mùi, ...), mỗi ký tự là một giờ từ Tý đến Hợi
+const GIO_TOT = ['110100101100', '001101001011', '110011010010', '101100110100', '001011001101', '010010110011'];
+function lichNgay(y, m, d) {
+  const jd = ngayJD(y, m, d), chi = (jd + 1) % 12;
+  return {
+    am: amLich(y, m, d),
+    canChi: `${CAN[(jd + 9) % 10]} ${CHI[chi]}`,
+    gioTot: [...GIO_TOT[chi % 6]].flatMap((c, i) => (c === '1' ? [{ ten: CHI[i], tu: (i * 2 + 23) % 24, den: i * 2 + 1 }] : [])),
+  };
+}
+
+const ngayCaNhan = (namCaNhan, thang, ngay) => rutGon(namCaNhan + thang + ngay, false);
+const NGAY_CA_NHAN = {
+  1: 'Hợp để mở lời trước, gửi email đầu tiên, bắt đầu việc còn trì hoãn.',
+  2: 'Hợp để lắng nghe và hẹn gặp. Việc cần thỏa thuận thì đừng ép xong trong ngày.',
+  3: 'Hợp để trình bày, viết, gặp bạn bè. Dễ nói nhiều hơn làm, nên chọn một việc để kết thúc.',
+  4: 'Hợp để dọn sổ sách, sửa chỗ hỏng, làm việc cần tỉ mỉ.',
+  5: 'Hợp để thử cách khác, đi ra ngoài, gặp người mới. Tránh hứa dài hạn khi đang hứng.',
+  6: 'Hợp để lo việc nhà, chăm người thân, giải quyết một lời hứa còn nợ.',
+  7: 'Hợp để đọc, suy nghĩ, ở một mình. Quyết định lớn nên để qua đêm.',
+  8: 'Hợp để bàn tiền, thương lượng, chốt con số.',
+  9: 'Hợp để kết thúc, trả lại, xóa bớt. Chưa phải ngày mở thêm việc.',
+};
+
 const HANH = {
   Kim: { sinhBoi: 'Thổ', mau: 'trắng, xám, ánh kim, thêm vàng đất' },
   Mộc: { sinhBoi: 'Thủy', mau: 'xanh lá, thêm xanh dương, đen' },
@@ -226,4 +297,4 @@ function luanSo(so, duongDoi, hanhMenh) {
   return { so, tong, soChu, que, haoDong, diem, tongDiem: diem.reduce((a, b) => a + b.d, 0) };
 }
 
-if (typeof module !== 'undefined') module.exports = { rutGon, tinhThanSo, SO, NAM_CA_NHAN, namAmLich, canChi, napAm, batTrach, tuoiLamNha, chuanSoDT, luanSo, HANH, HUONG };
+if (typeof module !== 'undefined') module.exports = { rutGon, tinhThanSo, SO, NAM_CA_NHAN, namAmLich, canChi, napAm, lichNgay, amLich, ngayCaNhan, NGAY_CA_NHAN, batTrach, tuoiLamNha, chuanSoDT, luanSo, HANH, HUONG };

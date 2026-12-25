@@ -51,6 +51,20 @@ assert.equal(T.canChi(1990), 'Canh Ngọ');
 assert.equal(T.napAm(1990), 'Lộ Bàng Thổ');
 assert.equal(T.napAm(1975), 'Đại Khê Thủy');
 
+// Âm lịch Việt Nam: ngày Tết các năm lệch với Trung Quốc, tháng nhuận, và lịch ngày
+const am = (y, m, d) => { const a = T.amLich(y, m, d); return `${a.ngay}/${a.thang}${a.nhuan ? 'n' : ''}/${a.nam}`; };
+assert.equal(am(1985, 1, 21), '1/1/1985');
+assert.equal(am(2007, 2, 17), '1/1/2007');
+assert.equal(am(2026, 2, 17), '1/1/2026');
+assert.equal(am(2026, 2, 16), '29/12/2025');
+assert.equal(am(2030, 2, 2), '1/1/2030');
+assert.equal(am(2023, 3, 22), '1/2n/2023');
+assert.equal(am(2025, 7, 25), '1/6n/2025');
+assert.equal(T.lichNgay(2000, 1, 1).canChi, 'Mậu Ngọ');
+assert.deepEqual(T.lichNgay(2000, 1, 1).gioTot.map((g) => g.ten), ['Tý', 'Sửu', 'Mão', 'Ngọ', 'Thân', 'Dậu']);
+assert.equal(T.ngayCaNhan(4, 12, 25), 5); // 4 + 12 + 25 = 41
+for (let n = 1; n <= 9; n++) assert.ok(T.NGAY_CA_NHAN[n]);
+
 // Bát trạch
 assert.equal(T.batTrach(1990, 'nam').cung, 'Khảm');
 assert.equal(T.batTrach(1990, 'nu').cung, 'Cấn');

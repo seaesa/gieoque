@@ -47,6 +47,44 @@
     </form>
   </div>
   <div id="kq-ho-so"></div>
+
+  <section class="khung hom-nay" id="hom-nay" aria-label="Lịch hôm nay"></section>
+
+  <section class="khung vi-du" aria-labelledby="h-vi-du">
+    <h2 id="h-vi-du">Một câu hỏi, bốn góc nhìn</h2>
+    <p class="dan">Ví dụ: người có Đường đời 4 hỏi “Có nên nhận dự án mới này không?” và gieo được quẻ Sơn Lôi Di.</p>
+    <div id="vi-du"></div>
+  </section>
+
+  <section class="khung mo-dau" aria-labelledby="h-mo-dau">
+    <h2 id="h-mo-dau">Chọn chuyện gần với bạn nhất</h2>
+    <p class="dan">Chạm vào một câu để mang nó sang bước gieo quẻ. Bạn sửa lại lời hỏi được.</p>
+    <ul id="mo-dau"></ul>
+  </section>
+
+  <section class="khung cong-cu" aria-label="Công cụ đi kèm">
+    <a class="cc-pt" href="#phong-thuy">
+      <img src="images/phong-mau.webp" alt="Phòng ngủ có bàn làm việc cạnh cửa sổ" width="1200" height="800" loading="lazy">
+      <h2>Phòng của bạn có hợp tuổi không?</h2>
+      <p>Tải ảnh phòng lên, đánh dấu bàn, giường, bếp. Trang chỉ ra hướng đang quay và hướng nên quay theo Bát trạch, kèm những năm hợp tuổi làm nhà.</p>
+    </a>
+    <a class="cc-sim" href="#chon-sim">
+      <div class="cc-so" id="cc-so" aria-hidden="true"></div>
+      <h2>Số điện thoại này nói gì?</h2>
+      <p>Dán vài số đang phân vân. Mỗi số được lập thành một quẻ, so với số chủ đạo và mệnh của bạn, rồi xếp từ hợp nhất trở xuống.</p>
+    </a>
+  </section>
+
+  <section class="khung hoi-dap" aria-labelledby="h-hoi-dap">
+    <h2 id="h-hoi-dap">Trước khi bạn gieo</h2>
+    <div>
+      <details><summary>Quẻ có đoán trước tương lai không?</summary><p>Không. Quẻ đưa ra một hình ảnh để bạn nhìn chuyện của mình từ chỗ khác. Phần có ích là điều bạn nhận ra khi đọc, và việc bạn làm trong 72 giờ sau đó.</p></details>
+      <details><summary>Gieo ra quẻ không thích thì gieo lại được không?</summary><p>Truyền thống khuyên mỗi việc hỏi một lần, và quẻ Sơn Thủy Mông cũng nhắc đúng điều đó. Hãy để ý cảm giác hụt hẫng khi thấy quẻ: nó thường cho biết bạn đã nghiêng về phía nào. Chỉ nên hỏi lại khi tình hình đã đổi.</p></details>
+      <details><summary>Vì sao cần ngày sinh?</summary><p>Ngày sinh cho ra số Đường đời và Năm cá nhân. Trang dùng hai số này để chọn bẫy tâm lý và bước hành động gần với bạn hơn. Họ tên dùng để tính số Vận mệnh.</p></details>
+      <details><summary>Thông tin của tôi được lưu ở đâu?</summary><p>Chỉ trong trình duyệt bạn đang dùng. Trang không có máy chủ nhận dữ liệu, kể cả ảnh phòng. Xóa dữ liệu trình duyệt là mất hồ sơ và lịch sử.</p></details>
+      <details><summary>Khi nào không nên dùng trang này?</summary><p>Khi việc liên quan đến bệnh tật, an toàn, pháp lý hoặc một khoản tiền bạn không thể mất. Những việc đó cần bác sĩ, luật sư hoặc người có chuyên môn.</p></details>
+    </div>
+  </section>
 </section>
 
 <!-- Màn 2 -->
@@ -62,6 +100,10 @@
       <label class="o-hoi">Câu hỏi hoặc vấn đề của bạn
         <textarea name="cauHoi" rows="3" maxlength="240" required placeholder="Có nên nhận dự án mới này không?"></textarea>
       </label>
+      <div>
+        <p class="nhan" id="nhan-goi-y">Chưa biết hỏi sao? Thử một câu</p>
+        <ul class="goi-y" id="goi-y" aria-labelledby="nhan-goi-y"></ul>
+      </div>
       <button class="nut nut-lon" id="nut-gieo" type="submit">Gieo Quẻ Đồng Xu</button>
       <p class="ghi-chu">Hỏi một việc mỗi lần, nghĩ về nó trong lúc xu rơi.</p>
     </form>
@@ -78,6 +120,31 @@
       </div>
     </div>
   </div>
+
+  <section class="khung cach-hoi" aria-labelledby="h-cach-hoi">
+    <h2 id="h-cach-hoi">Hỏi thế nào để quẻ có ích</h2>
+    <p class="dan">Hỏi về việc bạn làm được, trong một khoảng thời gian rõ ràng.</p>
+    <table>
+      <thead><tr><th scope="col">Thay vì hỏi</th><th scope="col">Hãy hỏi</th></tr></thead>
+      <tbody>
+        <tr><td>Bao giờ tôi giàu?</td><td>Có nên dồn thêm vốn vào quán trong quý này không?</td></tr>
+        <tr><td>Người ấy có yêu tôi không?</td><td>Tôi nên nói rõ tình cảm lúc này hay chờ thêm?</td></tr>
+        <tr><td>Nên nghỉ việc, học thêm hay ra riêng?</td><td>Có nên nộp đơn nghỉ việc trước tháng Ba không?</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="khung bon-hao" aria-labelledby="h-bon-hao">
+    <h2 id="h-bon-hao">Ba đồng xu thành một hào ra sao</h2>
+    <p class="dan">Mặt có chữ tính 3, mặt trơn tính 2. Cộng ba đồng được một trong bốn số. Số 6 và 9 là hào động, chỗ tình thế sắp đổi, nên quẻ có thêm quẻ biến.</p>
+    <ul id="bon-hao"></ul>
+  </section>
+
+  <section class="khung tra-que" aria-labelledby="h-tra-que">
+    <h2 id="h-tra-que">Tra 64 quẻ</h2>
+    <p class="dan">Xếp theo thứ tự truyền thống. Chạm vào một quẻ để đọc tượng quẻ và lời khuyên cho từng lĩnh vực.</p>
+    <ol id="tra-que"></ol>
+  </section>
 </section>
 
 <!-- Màn 3 -->
@@ -181,6 +248,8 @@
   </div>
   <p class="ghi-chu">Thẻ không chứa tên hay câu hỏi của bạn.</p>
 </dialog>
+
+<dialog id="xem-que" aria-labelledby="xq-ten"></dialog>
 
 <noscript><p class="khung">Trang này cần JavaScript để tính toán và gieo quẻ.</p></noscript>
 <script src="js/que.js"></script>
