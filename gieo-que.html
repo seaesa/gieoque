@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Gieo quẻ đồng xu: Gieo Quẻ</title>
+<meta name="description" content="Chọn lĩnh vực, viết điều đang phân vân và gieo ba đồng xu sáu lần để lập một quẻ Kinh Dịch.">
+<meta property="og:title" content="Gieo quẻ đồng xu: Gieo Quẻ">
+<meta property="og:description" content="Chọn lĩnh vực, viết điều đang phân vân và gieo ba đồng xu sáu lần để lập một quẻ Kinh Dịch.">
+<meta property="og:locale" content="vi_VN">
+<meta name="theme-color" content="#dce1e4">
+<link rel="icon" href="/images/xu-ngua.webp" type="image/webp">
+<link rel="preload" href="/fonts/alegreya-500-vietnamese.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/fonts.css">
+<link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<a class="bo-qua" href="#noi-dung">Tới nội dung chính</a>
+
+<header class="dau">
+  <a class="ten-trang" href="/"><img src="/images/xu-ngua.webp" alt="" width="34" height="34">Gieo Quẻ</a>
+  <nav aria-label="Điều hướng chính">
+    <a href="/">Hồ sơ</a>
+    <a href="/gieo-que" aria-current="page">Gieo quẻ</a>
+    <a href="/luan-giai">Luận giải</a>
+    <a href="/phong-thuy" class="phu">Phong thủy</a>
+    <a href="/chon-sim" class="phu">Chọn sim</a>
+  </nav>
+</header>
+
+<main id="noi-dung" tabindex="-1" class="man">
+<div class="gieo">
+    <form class="gieo-hoi" id="form-gieo">
+      <h1>Bạn đang phân vân điều gì?</h1>
+      <p id="nhac-ho-so" class="nhac" hidden>Phần tâm lý hành vi cần ngày sinh của bạn. <a href="/">Điền hồ sơ trước</a></p>
+      <fieldset>
+        <legend>Lĩnh vực</legend>
+        <div class="chon" id="chon-linh-vuc"></div>
+      </fieldset>
+      <label class="o-hoi">Câu hỏi hoặc vấn đề của bạn
+        <textarea name="cauHoi" rows="3" maxlength="240" required placeholder="Có nên nhận dự án mới này không?"></textarea>
+      </label>
+      <div>
+        <p class="nhan" id="nhan-goi-y">Chưa biết hỏi sao? Thử một câu</p>
+        <ul class="goi-y" id="goi-y" aria-labelledby="nhan-goi-y"></ul>
+      </div>
+      <button class="nut nut-lon" id="nut-gieo" type="submit">Gieo Quẻ Đồng Xu</button>
+      <p class="ghi-chu">Hỏi một việc mỗi lần, nghĩ về nó trong lúc xu rơi.</p>
+    </form>
+    <div class="san" id="san">
+      <img class="san-anh" src="/images/mat-ho.webp" alt="" width="1600" height="1066">
+      <div class="ba-xu" aria-hidden="true">
+        <div class="xu"><div class="xu-xoay"><img src="/images/xu-ngua.webp" alt=""><img src="/images/xu-sap.webp" alt=""></div></div>
+        <div class="xu"><div class="xu-xoay"><img src="/images/xu-ngua.webp" alt=""><img src="/images/xu-sap.webp" alt=""></div></div>
+        <div class="xu"><div class="xu-xoay"><img src="/images/xu-ngua.webp" alt=""><img src="/images/xu-sap.webp" alt=""></div></div>
+      </div>
+      <div class="lap-que">
+        <ol id="lap-hao" aria-label="Sáu hào, tính từ dưới lên"></ol>
+        <div class="lap-ket" id="lap-ket" aria-live="polite"></div>
+      </div>
+    </div>
+  </div>
+
+  <section class="khung cach-hoi" aria-labelledby="h-cach-hoi">
+    <h2 id="h-cach-hoi">Hỏi thế nào để quẻ có ích</h2>
+    <p class="dan">Hỏi về việc bạn làm được, trong một khoảng thời gian rõ ràng.</p>
+    <table>
+      <thead><tr><th scope="col">Thay vì hỏi</th><th scope="col">Hãy hỏi</th></tr></thead>
+      <tbody>
+        <tr><td>Bao giờ tôi giàu?</td><td>Có nên dồn thêm vốn vào quán trong quý này không?</td></tr>
+        <tr><td>Người ấy có yêu tôi không?</td><td>Tôi nên nói rõ tình cảm lúc này hay chờ thêm?</td></tr>
+        <tr><td>Nên nghỉ việc, học thêm hay ra riêng?</td><td>Có nên nộp đơn nghỉ việc trước tháng Ba không?</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="khung bon-hao" aria-labelledby="h-bon-hao">
+    <h2 id="h-bon-hao">Ba đồng xu thành một hào ra sao</h2>
+    <p class="dan">Mặt có chữ tính 3, mặt trơn tính 2. Cộng ba đồng được một trong bốn số. Số 6 và 9 là hào động, chỗ tình thế sắp đổi, nên quẻ có thêm quẻ biến.</p>
+    <ul id="bon-hao"></ul>
+  </section>
+
+  <section class="khung khoi truoc-gieo" aria-labelledby="h-truoc">
+    <h2 id="h-truoc">Một phút trước khi gieo</h2>
+    <ul class="gach">
+      <li><b>Viết câu hỏi thành một câu.</b> Nếu cần hai câu, bạn đang hỏi hai việc.</li>
+      <li><b>Đoán trước câu trả lời mình mong.</b> So nó với quẻ, bạn sẽ thấy mình đã nghiêng về đâu.</li>
+      <li><b>Chọn lúc đã nguôi.</b> Đang giận hoặc đang quá vui thì để đến sáng mai.</li>
+      <li><b>Gieo một lần.</b> Gieo tới khi vừa ý thì chỉ còn nghe được chính mình.</li>
+    </ul>
+    <p class="het-khoi">Muốn đọc trước ý nghĩa từng quẻ? <a href="/64-que">Tra 64 quẻ Kinh Dịch</a></p>
+  </section>
+</main>
+
+<footer class="chan">
+  <div class="chan-canh">
+    <img src="/images/thung-lung.webp" alt="" width="1920" height="900" loading="lazy">
+    <p class="chan-loi">Quẻ mở ra một góc nhìn. Chọn lối nào là việc của bạn.</p>
+    <a class="nut" href="/gieo-que">Gieo một quẻ</a>
+  </div>
+  <div class="chan-cot">
+    <div class="chan-ten">
+      <a class="ten-trang" href="/"><img src="/images/xu-ngua.webp" alt="" width="34" height="34">Gieo Quẻ</a>
+      <p>Kinh Dịch, thần số học, phong thủy và tâm lý hành vi, gặp nhau ở một câu hỏi bạn đang phân vân.</p>
+    </div>
+    <nav aria-label="Cuối trang">
+      <div><h2>Xem cho mình</h2><ul><li><a href="/">Hồ sơ năng lượng</a></li><li><a href="/gieo-que">Gieo quẻ</a></li><li><a href="/luan-giai">Luận giải và lịch sử</a></li></ul></div>
+      <div><h2>Nhà cửa, số đẹp</h2><ul><li><a href="/phong-thuy">Hướng hợp tuổi</a></li><li><a href="/chon-sim">Chọn số điện thoại</a></li></ul></div>
+      <div><h2>Tra cứu</h2><ul><li><a href="/64-que">64 quẻ Kinh Dịch</a></li><li><a href="/con-so">Ý nghĩa các con số</a></li></ul></div>
+    </nav>
+  </div>
+  <div class="chan-day">
+    <p>© 2026 Gieo Quẻ. Nội dung để tham khảo, không thay cho tư vấn y tế, pháp lý hay tài chính.</p>
+    <a href="/quyen-rieng-tu">Quyền riêng tư và điều khoản</a>
+  </div>
+</footer>
+
+<noscript><p class="khung">Trang này cần JavaScript để tính toán và gieo quẻ.</p></noscript>
+<script src="/js/que.js"></script>
+<script src="/js/tinh-toan.js"></script>
+<script src="/js/chung.js"></script>
+<script src="/js/gieo-que.js"></script>
+</body>
+</html>

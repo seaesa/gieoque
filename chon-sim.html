@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Chọn số điện thoại hợp tuổi: Gieo Quẻ</title>
+<meta name="description" content="So sánh nhiều số điện thoại theo quẻ Mai Hoa, số chủ đạo, ngũ hành và cân bằng âm dương.">
+<meta property="og:title" content="Chọn số điện thoại hợp tuổi: Gieo Quẻ">
+<meta property="og:description" content="So sánh nhiều số điện thoại theo quẻ Mai Hoa, số chủ đạo, ngũ hành và cân bằng âm dương.">
+<meta property="og:locale" content="vi_VN">
+<meta name="theme-color" content="#dce1e4">
+<link rel="icon" href="/images/xu-ngua.webp" type="image/webp">
+<link rel="preload" href="/fonts/alegreya-500-vietnamese.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/fonts.css">
+<link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<a class="bo-qua" href="#noi-dung">Tới nội dung chính</a>
+
+<header class="dau">
+  <a class="ten-trang" href="/"><img src="/images/xu-ngua.webp" alt="" width="34" height="34">Gieo Quẻ</a>
+  <nav aria-label="Điều hướng chính">
+    <a href="/">Hồ sơ</a>
+    <a href="/gieo-que">Gieo quẻ</a>
+    <a href="/luan-giai">Luận giải</a>
+    <a href="/phong-thuy" class="phu">Phong thủy</a>
+    <a href="/chon-sim" class="phu" aria-current="page">Chọn sim</a>
+  </nav>
+</header>
+
+<main id="noi-dung" tabindex="-1" class="man">
+<div class="khung sim">
+    <form id="form-sim">
+      <h1>Chọn số điện thoại hợp mình</h1>
+      <p class="dan">Dán các số đang phân vân, mỗi số một dòng. Mỗi số được lập quẻ theo Mai Hoa Dịch Số và so với số chủ đạo, ngũ hành của bạn.</p>
+      <label>Danh sách số
+        <textarea name="so" rows="6" required inputmode="tel" placeholder="0912 345 678&#10;0988 123 456"></textarea>
+      </label>
+      <button class="nut" type="submit">So sánh các số</button>
+      <p class="loi" id="loi-sim" role="alert"></p>
+    </form>
+    <div id="kq-sim" aria-live="polite"><img src="/images/dien-thoai.webp" alt="Bàn tay cầm ly cà phê cạnh chiếc điện thoại trên bàn gỗ tối" width="1000" height="1100"></div>
+  </div>
+
+  <section class="khung khoi" aria-labelledby="h-diem">
+    <h2 id="h-diem">100 điểm được chia thế nào</h2>
+    <dl class="chia-diem">
+      <div><dt>40</dt><dd><b>Quẻ của dãy số.</b> Năm số đầu lập hạ quái, năm số sau lập thượng quái. Quẻ thuận được điểm cao.</dd></div>
+      <div><dt>30</dt><dd><b>Hợp số chủ đạo.</b> Cộng cả dãy về một chữ số, rồi so với Đường đời của bạn.</dd></div>
+      <div><dt>20</dt><dd><b>Ngũ hành.</b> Đếm chữ số cùng hành hoặc sinh cho mệnh của bạn.</dd></div>
+      <div><dt>10</dt><dd><b>Âm dương.</b> Số chẵn và số lẻ càng cân càng tốt.</dd></div>
+    </dl>
+  </section>
+
+  <section class="khung sim-muc" aria-labelledby="h-chu-so">
+    <h2 id="h-chu-so">Từng chữ số mang nghĩa gì</h2>
+    <div class="cuon" tabindex="0" role="region" aria-label="Bảng ý nghĩa chữ số"><table>
+      <thead><tr><th scope="col">Số</th><th scope="col">Hình ảnh</th><th scope="col">Gợi tới</th><th scope="col">Hành</th><th scope="col">Âm dương</th></tr></thead>
+      <tbody id="bang-so"></tbody>
+    </table></div>
+  </section>
+
+  <section class="khung khoi" aria-labelledby="h-mua">
+    <h2 id="h-mua">Trước khi trả tiền mua sim</h2>
+    <ul class="gach">
+      <li><b>Đứng tên chính chủ.</b> Làm thủ tục tại cửa hàng nhà mạng, mang theo căn cước.</li>
+      <li><b>Hỏi gói cam kết.</b> Nhiều số đẹp buộc dùng gói cước tối thiểu hằng tháng trong thời gian dài.</li>
+      <li><b>Thử số trên Zalo.</b> Nếu còn tài khoản của chủ cũ, hãy yêu cầu gỡ trước.</li>
+      <li><b>Đọc to cho một người nghe.</b> Họ nhắc lại đúng ngay lần đầu là số dễ nhớ.</li>
+    </ul>
+  </section>
+</main>
+
+<footer class="chan">
+  <div class="chan-canh">
+    <img src="/images/thung-lung.webp" alt="" width="1920" height="900" loading="lazy">
+    <p class="chan-loi">Quẻ mở ra một góc nhìn. Chọn lối nào là việc của bạn.</p>
+    <a class="nut" href="/gieo-que">Gieo một quẻ</a>
+  </div>
+  <div class="chan-cot">
+    <div class="chan-ten">
+      <a class="ten-trang" href="/"><img src="/images/xu-ngua.webp" alt="" width="34" height="34">Gieo Quẻ</a>
+      <p>Kinh Dịch, thần số học, phong thủy và tâm lý hành vi, gặp nhau ở một câu hỏi bạn đang phân vân.</p>
+    </div>
+    <nav aria-label="Cuối trang">
+      <div><h2>Xem cho mình</h2><ul><li><a href="/">Hồ sơ năng lượng</a></li><li><a href="/gieo-que">Gieo quẻ</a></li><li><a href="/luan-giai">Luận giải và lịch sử</a></li></ul></div>
+      <div><h2>Nhà cửa, số đẹp</h2><ul><li><a href="/phong-thuy">Hướng hợp tuổi</a></li><li><a href="/chon-sim">Chọn số điện thoại</a></li></ul></div>
+      <div><h2>Tra cứu</h2><ul><li><a href="/64-que">64 quẻ Kinh Dịch</a></li><li><a href="/con-so">Ý nghĩa các con số</a></li></ul></div>
+    </nav>
+  </div>
+  <div class="chan-day">
+    <p>© 2026 Gieo Quẻ. Nội dung để tham khảo, không thay cho tư vấn y tế, pháp lý hay tài chính.</p>
+    <a href="/quyen-rieng-tu">Quyền riêng tư và điều khoản</a>
+  </div>
+</footer>
+
+<noscript><p class="khung">Trang này cần JavaScript để tính toán và gieo quẻ.</p></noscript>
+<script src="/js/que.js"></script>
+<script src="/js/tinh-toan.js"></script>
+<script src="/js/chung.js"></script>
+<script src="/js/chon-sim.js"></script>
+</body>
+</html>

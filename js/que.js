@@ -5,14 +5,14 @@
 
 // Hào ghi từ dưới lên, 1 = dương, 0 = âm. `so` là số Tiên thiên dùng cho Mai Hoa Dịch Số.
 const BAT_QUAI = {
-  Thiên: { ten: 'Càn', hao: '111', so: 1, hanh: 'Kim' },
-  Trạch: { ten: 'Đoài', hao: '110', so: 2, hanh: 'Kim' },
-  Hỏa: { ten: 'Ly', hao: '101', so: 3, hanh: 'Hỏa' },
-  Lôi: { ten: 'Chấn', hao: '100', so: 4, hanh: 'Mộc' },
-  Phong: { ten: 'Tốn', hao: '011', so: 5, hanh: 'Mộc' },
-  Thủy: { ten: 'Khảm', hao: '010', so: 6, hanh: 'Thủy' },
-  Sơn: { ten: 'Cấn', hao: '001', so: 7, hanh: 'Thổ' },
-  Địa: { ten: 'Khôn', hao: '000', so: 8, hanh: 'Thổ' },
+  Thiên: { ten: 'Càn', hao: '111', so: 1, hanh: 'Kim', y: 'Trời. Sức mạnh, chủ động, bền bỉ.' },
+  Trạch: { ten: 'Đoài', hao: '110', so: 2, hanh: 'Kim', y: 'Đầm nước. Niềm vui, lời nói, sự cởi mở.' },
+  Hỏa: { ten: 'Ly', hao: '101', so: 3, hanh: 'Hỏa', y: 'Lửa. Sáng rõ, nhìn thấu, cần chỗ bám để cháy.' },
+  Lôi: { ten: 'Chấn', hao: '100', so: 4, hanh: 'Mộc', y: 'Sấm. Khởi động, bất ngờ, đánh thức.' },
+  Phong: { ten: 'Tốn', hao: '011', so: 5, hanh: 'Mộc', y: 'Gió. Mềm mỏng, len lỏi, ảnh hưởng dần.' },
+  Thủy: { ten: 'Khảm', hao: '010', so: 6, hanh: 'Thủy', y: 'Nước. Hiểm trở, chiều sâu, chảy mãi không thôi.' },
+  Sơn: { ten: 'Cấn', hao: '001', so: 7, hanh: 'Thổ', y: 'Núi. Dừng lại, giữ yên, biết giới hạn.' },
+  Địa: { ten: 'Khôn', hao: '000', so: 8, hanh: 'Thổ', y: 'Đất. Bao dung, tiếp nhận, nâng đỡ.' },
 };
 
 const QUE = [
@@ -676,6 +676,16 @@ const LINH_VUC = {
   tinhcam: 'Tình cảm / Gia đình',
   cuoi: 'Lập gia đình',
   nha: 'Xây nhà / Nhà cửa',
+};
+
+// Câu hỏi gợi ý theo lĩnh vực. Câu đầu tiên cũng hiện ở trang chủ.
+const CAU_HOI = {
+  congviec: ['Có nên nhận dự án mới này không?', 'Có nên nộp đơn nghỉ việc trong ba tháng tới không?', 'Có nên nhận vai trò quản lý lúc này không?'],
+  taichinh: ['Có nên xuống tiền cho khoản đầu tư này không?', 'Có nên vay thêm để mở rộng trong quý này không?', 'Có nên giữ tiền mặt thêm sáu tháng không?'],
+  nhansu: ['Có nên nói thẳng với đồng nghiệp về chuyện này không?', 'Có nên tuyển người này vào nhóm không?', 'Có nên đứng ra hòa giải lúc này không?'],
+  tinhcam: ['Có nên ngỏ lời với người ấy lúc này không?', 'Có nên nối lại liên lạc sau thời gian im lặng không?', 'Tôi nên làm gì để nhà bớt căng thẳng trong tháng này?'],
+  cuoi: ['Có nên cưới trong năm tới không?', 'Có nên ra mắt hai gia đình lúc này không?', 'Có nên dọn về ở chung trước khi cưới không?'],
+  nha: ['Có nên khởi công xây nhà trong năm tới không?', 'Có nên mua căn nhà đang xem không?', 'Có nên sửa nhà cũ thay vì xây mới không?'],
 };
 
 const THE = {

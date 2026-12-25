@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Phong thủy theo tuổi và ảnh phòng: Gieo Quẻ</title>
+<meta name="description" content="Xem hướng hợp tuổi theo Bát trạch, đánh dấu đồ đạc trên ảnh phòng và tra năm hợp tuổi làm nhà.">
+<meta property="og:title" content="Phong thủy theo tuổi và ảnh phòng: Gieo Quẻ">
+<meta property="og:description" content="Xem hướng hợp tuổi theo Bát trạch, đánh dấu đồ đạc trên ảnh phòng và tra năm hợp tuổi làm nhà.">
+<meta property="og:locale" content="vi_VN">
+<meta name="theme-color" content="#dce1e4">
+<link rel="icon" href="/images/xu-ngua.webp" type="image/webp">
+<link rel="preload" href="/fonts/alegreya-500-vietnamese.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/fonts.css">
+<link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<a class="bo-qua" href="#noi-dung">Tới nội dung chính</a>
+
+<header class="dau">
+  <a class="ten-trang" href="/"><img src="/images/xu-ngua.webp" alt="" width="34" height="34">Gieo Quẻ</a>
+  <nav aria-label="Điều hướng chính">
+    <a href="/">Hồ sơ</a>
+    <a href="/gieo-que">Gieo quẻ</a>
+    <a href="/luan-giai">Luận giải</a>
+    <a href="/phong-thuy" class="phu" aria-current="page">Phong thủy</a>
+    <a href="/chon-sim" class="phu">Chọn sim</a>
+  </nav>
+</header>
+
+<main id="noi-dung" tabindex="-1" class="man">
+<div class="khung">
+    <div class="pt-dau">
+      <div>
+        <h1>Hướng hợp tuổi của bạn</h1>
+        <p class="dan">Tính theo Bát trạch: năm sinh âm lịch và giới tính cho ra quẻ mệnh, quẻ mệnh cho bốn hướng tốt, bốn hướng nên tránh.</p>
+        <form class="form-hang" id="form-tuoi">
+          <label>Ngày sinh <input name="ngaySinh" type="date" required min="1900-01-01"></label>
+          <label>Giới tính
+            <select name="gioi" required>
+              <option value="">Chọn</option><option value="nam">Nam</option><option value="nu">Nữ</option>
+            </select>
+          </label>
+          <button class="nut" type="submit">Xem hướng</button>
+        </form>
+        <div id="kq-tuoi"></div>
+      </div>
+      <div class="la-ban" id="la-ban">
+        <img src="/images/la-ban.webp" alt="La kinh phong thủy cổ bằng gỗ với vòng bát quái ở giữa" width="900" height="900">
+      </div>
+    </div>
+
+    <section class="xep-phong" id="xep-phong" aria-labelledby="h-xep">
+      <h2 id="h-xep">Xem bố trí từ ảnh chụp phòng</h2>
+      <p class="dan">Tải ảnh phòng lên, thêm từng món đồ rồi chạm vào ảnh để đặt đúng chỗ. Ảnh chỉ nằm trong máy bạn, không gửi đi đâu.</p>
+      <div class="xep">
+        <div>
+          <div class="anh-phong" id="anh-phong">
+            <img id="anh-goc" src="/images/phong-mau.webp" alt="Ảnh phòng đang xem">
+            <div id="cac-moc"></div>
+          </div>
+          <div class="hang-nut">
+            <label class="nut nut-phu" for="tep-anh">Tải ảnh phòng của bạn</label>
+            <input class="an-mat" type="file" id="tep-anh" accept="image/*">
+            <span class="ghi-chu" id="ten-anh">Đang dùng ảnh mẫu.</span>
+          </div>
+        </div>
+        <div class="xep-dk">
+          <label>Lúc chụp, ống kính nhìn về hướng nào?
+            <select id="huong-chup"></select>
+          </label>
+          <p class="ghi-chu">Mở ứng dụng la bàn trên điện thoại, đứng đúng chỗ đã chụp để đo.</p>
+          <p class="nhan" id="nhan-them">Thêm món đồ</p>
+          <div class="chon" id="them-do" role="group" aria-labelledby="nhan-them"></div>
+          <div id="ds-do" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="tuoi-nha"></section>
+
+    <section class="menh" aria-labelledby="h-menh">
+      <h2 id="h-menh">Màu và vật liệu theo mệnh</h2>
+      <p class="dan">Ưu tiên màu của chính mệnh và của hành sinh ra nó. Dùng cho mảng lớn như rèm, thảm, tường sau bàn làm việc.</p>
+      <div class="cuon" tabindex="0" role="region" aria-label="Bảng màu và vật liệu theo mệnh"><table>
+        <thead><tr><th scope="col">Mệnh</th><th scope="col">Màu hợp</th><th scope="col">Vật liệu</th><th scope="col">Tương sinh</th></tr></thead>
+        <tbody id="bang-hanh"></tbody>
+      </table></div>
+    </section>
+
+    <section class="sua-ngay" aria-labelledby="h-sua">
+      <img src="/images/goc-lam-viec.webp" alt="Góc làm việc có ghế gỗ, chậu cây lớn và rèm lọc nắng" width="1400" height="933" loading="lazy">
+      <div>
+        <h2 id="h-sua">Sửa được ngay chiều nay</h2>
+        <ul class="gach">
+          <li><b>Dọn lối vào.</b> Cửa mở hết cánh, không vướng giày dép.</li>
+          <li><b>Xoay ghế để thấy cửa.</b> Lưng có tường, mắt thấy người bước vào.</li>
+          <li><b>Dời gương khỏi giường.</b> Đêm trở mình không giật mình vì bóng.</li>
+          <li><b>Thêm một chậu cây chỗ góc tối.</b> Chọn cây chịu bóng, nhớ tưới.</li>
+          <li><b>Bỏ đồ hỏng.</b> Đồng hồ chết, bóng đèn cháy, ghế gãy chân.</li>
+        </ul>
+        <p class="ghi-chu">Hướng tốt mà chói nắng, ồn hoặc bí gió thì vẫn nên chọn chỗ dễ chịu hơn.</p>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="chan">
+  <div class="chan-canh">
+    <img src="/images/thung-lung.webp" alt="" width="1920" height="900" loading="lazy">
+    <p class="chan-loi">Quẻ mở ra một góc nhìn. Chọn lối nào là việc của bạn.</p>
+    <a class="nut" href="/gieo-que">Gieo một quẻ</a>
+  </div>
+  <div class="chan-cot">
+    <div class="chan-ten">
+      <a class="ten-trang" href="/"><img src="/images/xu-ngua.webp" alt="" width="34" height="34">Gieo Quẻ</a>
+      <p>Kinh Dịch, thần số học, phong thủy và tâm lý hành vi, gặp nhau ở một câu hỏi bạn đang phân vân.</p>
+    </div>
+    <nav aria-label="Cuối trang">
+      <div><h2>Xem cho mình</h2><ul><li><a href="/">Hồ sơ năng lượng</a></li><li><a href="/gieo-que">Gieo quẻ</a></li><li><a href="/luan-giai">Luận giải và lịch sử</a></li></ul></div>
+      <div><h2>Nhà cửa, số đẹp</h2><ul><li><a href="/phong-thuy">Hướng hợp tuổi</a></li><li><a href="/chon-sim">Chọn số điện thoại</a></li></ul></div>
+      <div><h2>Tra cứu</h2><ul><li><a href="/64-que">64 quẻ Kinh Dịch</a></li><li><a href="/con-so">Ý nghĩa các con số</a></li></ul></div>
+    </nav>
+  </div>
+  <div class="chan-day">
+    <p>© 2026 Gieo Quẻ. Nội dung để tham khảo, không thay cho tư vấn y tế, pháp lý hay tài chính.</p>
+    <a href="/quyen-rieng-tu">Quyền riêng tư và điều khoản</a>
+  </div>
+</footer>
+
+<noscript><p class="khung">Trang này cần JavaScript để tính toán và gieo quẻ.</p></noscript>
+<script src="/js/que.js"></script>
+<script src="/js/tinh-toan.js"></script>
+<script src="/js/chung.js"></script>
+<script src="/js/phong-thuy.js"></script>
+</body>
+</html>
